@@ -32,6 +32,7 @@ interface RepoStat {
  * in the data file is shown instead, so the UI never breaks. */
 const REPO_NAMES = [
   "VAULTNOTES",
+  "entra-id-user-lifecycle-management",
   "plazoleta-usuarios",
   "plazoleta-restaurante",
 ] as const;

@@ -33,7 +33,7 @@ const CHAPTERS = [
   {
     icon: KeyRound,
     title: "Where I'm focused: IAM",
-    text: "Today I'm focused on Identity and Access Management. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I built VaultNotes to study IAM the way the job actually works, and I'm currently studying toward the SC-300 and Security+ certifications.",
+    text: "Today I'm focused on Identity and Access Management. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I built VaultNotes to study IAM the way the job actually works, ran the full JML cycle hands-on in a live Entra ID tenant (access reviews and Conditional Access included — you can read the lab walkthrough in my blogs), and I'm currently studying toward the SC-300 and Security+ certifications.",
   },
 ];
 

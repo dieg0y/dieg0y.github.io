@@ -72,7 +72,7 @@ export const profile: Profile = {
   linkedinHandle: "in/diegoyonoff",
   cvUrl: "/cv-diego-yonoff-iam.pdf",
   summary:
-    "Systems Engineering student in Barranquilla, Colombia, building a focused career in Identity and Access Management. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC, access reviews, and identity threats — and I label every skill on this site with its real evidence level: hands-on, working knowledge, or foundational.",
+    "Systems Engineering student in Barranquilla, Colombia, building a focused career in Identity and Access Management. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC, access reviews, and identity threats — and practice it hands-on in a live Microsoft Entra ID tenant. Every skill on this site carries its real evidence level: hands-on, working knowledge, or foundational.",
   positioning: [
     "Primary focus: IAM — identity lifecycle (JML), RBAC, access governance, and the Microsoft identity stack.",
     "Complementary angle: SOC / Blue Team fundamentals, kept only where they add value to identity security and ITDR.",
@@ -87,6 +87,8 @@ interface SkillItem {
   name: string;
   level: SkillLevel;
   evidence: string;
+  /** direct links to the exact evidence (lab module walkthroughs, repo folders) */
+  links?: { label: string; url: string }[];
 }
 
 export interface SkillGroup {
@@ -104,15 +106,21 @@ export const skillGroups: SkillGroup[] = [
     items: [
       {
         name: "Identity lifecycle (JML)",
-        level: "working",
+        level: "hands-on",
         evidence:
-          "Studied end to end; practiced joiner/mover/leaver workflows in simulated ticket queues.",
+          "Ran the complete Joiner–Mover–Leaver cycle in a live Entra ID tenant — onboarding, promotion, and offboarding — in the Entra ID User Lifecycle Lab, on top of simulated ticket practice.",
+        links: [
+          {
+            label: "Lab: Mover & Leaver module",
+            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/05-mover-and-leaver-promotion-and-offboarding",
+          },
+        ],
       },
       {
         name: "RBAC & least privilege",
         level: "hands-on",
         evidence:
-          "Implemented role-based endpoint authorization in Spring Security (plazoleta) and built an RBAC analyzer tool in VaultNotes.",
+          "Implemented role-based endpoint authorization in Spring Security (plazoleta), built an RBAC analyzer tool in VaultNotes, and enforced group-based access with least-privilege group policies in the Entra ID User Lifecycle Lab.",
       },
       {
         name: "Separation of duties (SoD)",
@@ -122,15 +130,27 @@ export const skillGroups: SkillGroup[] = [
       },
       {
         name: "Access reviews & campaigns",
-        level: "working",
+        level: "hands-on",
         evidence:
-          "Studied certification/recertification workflows and completed an access-review simulation in VaultNotes.",
+          "Ran a real Entra ID Access Review — justification required, My Access reviewer flow, and verified results — plus an access-review simulation in VaultNotes.",
+        links: [
+          {
+            label: "Lab: Access Review module",
+            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/06-access-review",
+          },
+        ],
       },
       {
         name: "Provisioning / deprovisioning",
-        level: "working",
+        level: "hands-on",
         evidence:
-          "Documented granting and revoking runbooks, including escalation criteria and deprovisioning checklists.",
+          "Provisioned and deprovisioned accounts hands-on in the Entra ID User Lifecycle Lab — user creation with job attributes, password resets, disabling and re-enabling — and documented granting and revoking runbooks with deprovisioning checklists.",
+        links: [
+          {
+            label: "Lab: password, disable & re-enable module",
+            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/03-reset-password-disable-and-re-enable-an-account",
+          },
+        ],
       },
       {
         name: "IGA concepts (role models, role mining)",
@@ -140,9 +160,15 @@ export const skillGroups: SkillGroup[] = [
       },
       {
         name: "Identity auditing & hygiene",
-        level: "working",
+        level: "hands-on",
         evidence:
-          "Completed an AD access-audit home lab; documented hygiene campaigns (stale accounts, orphaned entitlements).",
+          "Completed an AD access-audit home lab, documented hygiene campaigns (stale accounts, orphaned entitlements), and audited Entra ID sign-in logs — interactive sign-ins, failures, and Conditional Access outcomes.",
+        links: [
+          {
+            label: "Lab: sign-in logs module",
+            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/04-sign-in-logs-audit-and-monitoring",
+          },
+        ],
       },
     ],
   },
@@ -159,9 +185,15 @@ export const skillGroups: SkillGroup[] = [
       },
       {
         name: "Microsoft Entra ID",
-        level: "working",
+        level: "hands-on",
         evidence:
-          "Structured study: SSO modes, federated→managed migration, app roles, multitenancy, Conditional Access concepts.",
+          "Administered a live tenant end to end in the Entra ID User Lifecycle Lab — users, security groups, sign-in logs, access reviews, and Conditional Access — on top of structured study of SSO modes, app roles, and multitenancy.",
+        links: [
+          {
+            label: "Lab repository",
+            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management",
+          },
+        ],
       },
       {
         name: "Microsoft Graph API",
@@ -177,15 +209,21 @@ export const skillGroups: SkillGroup[] = [
       },
       {
         name: "MFA & modern authentication",
-        level: "working",
+        level: "hands-on",
         evidence:
-          "Deep study including NIST SP 800-63-4 guidance, MFA fatigue, and token theft scenarios.",
+          "Enforced MFA through Conditional Access policies in the Entra ID User Lifecycle Lab; deep study of NIST SP 800-63-4 guidance, MFA fatigue, and token theft scenarios.",
       },
       {
         name: "Conditional Access",
-        level: "foundational",
+        level: "hands-on",
         evidence:
-          "Policy concepts and templates studied; no tenant administration experience yet.",
+          "Created policies in a live tenant — MFA and compliant-device grants, report-only rollout, and a break-glass admin excluded from the master policy.",
+        links: [
+          {
+            label: "Lab: Break Glass & Conditional Access module",
+            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/07-break-glass-and-conditional-access",
+          },
+        ],
       },
     ],
   },
@@ -414,6 +452,31 @@ export const projects: Project[] = [
     stats: { language: "TypeScript", updatedAt: "2026-10-29T17:56:52Z" },
   },
   {
+    id: "entra-lifecycle-lab",
+    title: "Entra ID User Lifecycle Lab",
+    tagline: "Hands-on lab — the complete Joiner-Mover-Leaver cycle in a live Microsoft Entra ID tenant",
+    description:
+      "A manual, hands-on lab where I ran identity operations the way they happen on the job: onboarding a user with full job attributes, managing access through security groups, resetting passwords and disabling leaver accounts, auditing sign-in logs, simulating a promotion and an offboarding, running an Access Review with required justification, and protecting tenant access with Conditional Access plus a break-glass administrator. Every module is documented as a step-by-step walkthrough with screenshots.",
+    classification: "iam",
+    type: "personal",
+    repo: "https://github.com/dieg0y/entra-id-user-lifecycle-management",
+    tags: [
+      "Microsoft Entra ID",
+      "JML Lifecycle",
+      "Conditional Access",
+      "Access Reviews",
+      "Break Glass",
+      "Identity Governance",
+    ],
+    highlights: [
+      "Full Joiner–Mover–Leaver simulation: onboarding, promotion, and offboarding through group membership",
+      "Access Review with required justification, the My Access reviewer flow, and verified results",
+      "Conditional Access with MFA and compliant-device grants, report-only rollout, and a break-glass account excluded from the master policy",
+      "Security-first documentation: the password screenshot was redacted, and no tenant IDs or secrets are published",
+    ],
+    stats: { updatedAt: "2026-11-15T03:22:42Z" },
+  },
+  {
     id: "plazoleta",
     title: "plazoleta",
     tagline: "Authentication & authorization microservices — Spring Security, JWT, RBAC",
@@ -489,7 +552,7 @@ export const certifications: Certification[] = [
     statusLabel: "In progress",
     headline: "Currently studying",
     description:
-      "The exam I am actively studying toward — user lifecycle, Entra ID governance, access reviews, and Conditional Access at administrator depth. It is the spine of my current IAM study path.",
+      "The exam I am actively studying toward — user lifecycle, Entra ID governance, access reviews, and Conditional Access at administrator depth. It is the spine of my current IAM study path, and the Entra ID User Lifecycle Lab is my hands-on practice ground for its core domains.",
     bullets: [
       "Implement user & group lifecycle in Entra ID",
       "Access reviews, Conditional Access, and identity governance",

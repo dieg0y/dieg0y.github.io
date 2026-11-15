@@ -26,7 +26,7 @@ const SPEC_ROWS: { label: string; value: string }[] = [
 const STATUS_ROWS: { label: string; value: string }[] = [
   { label: "Availability", value: "Open to remote" },
   { label: "English", value: "B2 · Cambridge verified" },
-  { label: "Evidence", value: "3 public repositories" },
+  { label: "Evidence", value: "4 public repositories" },
   { label: "Base", value: "Barranquilla · UTC-5" },
 ];
 
