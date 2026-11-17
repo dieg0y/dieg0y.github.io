@@ -17,13 +17,13 @@ This lab is also my practical companion to the SC-300 (Identity and Access Admin
 
 The lab is organized into seven modules, each one a self-contained walkthrough:
 
-1. [Create a user manually](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/01-create-user-manually) — onboarding a joiner with full identity and job attributes.
-2. [Create a group and assign membership](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/02-create-group-and-assign-membership) — managing access through security groups.
-3. [Reset password, disable, and re-enable an account](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/03-reset-password-disable-and-re-enable-an-account) — the help-desk side of identity administration.
-4. [Sign-in logs: audit and monitoring](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/04-sign-in-logs-audit-and-monitoring) — auditing who signed in, from where, and whether anything failed.
-5. [Mover and Leaver: promotion and offboarding](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/05-mover-and-leaver-promotion-and-offboarding) — role changes and exits handled through group membership.
-6. [Access Review](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/06-access-review) — identity governance: certifying that access is still needed.
-7. [Break Glass and Conditional Access](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/07-break-glass-and-conditional-access) — protecting the tenant without locking yourself out of it.
+1. [User Provisioning (Joiner)](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/01-create-user-manually) — onboarding a joiner with full identity and job attributes.
+2. [Group-Based Access Management](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/02-create-group-and-assign-membership) — managing access through security groups.
+3. [Account Recovery and Lifecycle Operations](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/03-reset-password-disable-and-re-enable-an-account) — the help-desk side of identity administration.
+4. [Sign-In Monitoring and Audit Logs](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/04-sign-in-logs-audit-and-monitoring) — auditing who signed in, from where, and whether anything failed.
+5. [Role Changes and Offboarding (Mover / Leaver)](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/05-mover-and-leaver-promotion-and-offboarding) — role changes and exits handled through group membership.
+6. [Identity Governance and Access Reviews](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/06-access-review) — identity governance: certifying that access is still needed.
+7. [Break Glass Accounts and Conditional Access](https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/07-break-glass-and-conditional-access) — protecting the tenant without locking yourself out of it.
 
 ## What Each Module Taught Me
 
@@ -60,17 +60,19 @@ Module six was my favorite, because it is the governance side of IAM that rarely
 
 The last module answers the question every CA administrator should fear: what happens if your policy locks everyone out? I created a BreakGlassAdmin account and deliberately excluded it from the master Conditional Access policy — the policy requires MFA (and can require a compliant device) for all users except that one emergency account. The break-glass account is the seatbelt: uncomfortable to think about, indispensable when you need it.
 
-## Five Lessons That Stayed With Me
+## IAM Skills Demonstrated
 
-- **Groups are the unit of access.** Every role change and every departure in the lab resolved into a group membership change.
-- **Disable first, delete later.** Offboarding means immediate disablement; deletion can wait for the retention process.
-- **Report-only before enforce.** Conditional Access in report-only mode shows you what a policy *would* do — the responsible rollout path.
-- **Break glass is not optional.** If a policy can lock you out, you need an account that policy does not touch.
-- **Logs close the loop.** Administration without monitoring is half a job — the sign-in log ties it together.
+This lab allowed me to practice and document the following Identity and Access Management capabilities:
 
-## Publishing a Lab Safely
-
-Since the lab is public, it also became an exercise in operational security. The temporary password screenshot was redacted before publishing (the original never made it to the repository), no tenant IDs, object IDs, or secrets appear anywhere, and the sign-in log screenshots note that IP addresses should be cropped or blurred for public documentation. Doing the lab was identity work; publishing it without leaking anything was security work.
+- User provisioning and deprovisioning
+- Role-based access management (RBAC)
+- Group-based access assignment
+- Joiner-Mover-Leaver (JML) lifecycle management
+- Conditional Access administration
+- Sign-in log auditing and monitoring
+- Identity Governance and Access Reviews
+- Break Glass account design
+- Microsoft Entra ID administration
 
 ## What Is Next
 
