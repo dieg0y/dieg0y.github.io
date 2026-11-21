@@ -33,7 +33,7 @@ const CHAPTERS = [
   {
     icon: KeyRound,
     title: "Where I'm focused: IAM",
-    text: "Today I'm focused on Identity and Access Management. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I built VaultNotes to study IAM the way the job actually works, ran the full JML cycle hands-on in a live Entra ID tenant (access reviews and Conditional Access included — you can read the lab walkthrough in my blogs), and I'm currently studying toward the SC-300 and Security+ certifications.",
+    text: "Today I'm focused on Identity and Access Management and identity security. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I built VaultNotes to study IAM the way the job actually works, ran the full JML cycle hands-on in a live Entra ID tenant (access reviews and Conditional Access included — you can read the lab walkthrough in my blogs), and I'm now extending the same work into hybrid AD, Okta federation, and Auth0 fine-grained authorization labs (IAM Engineering Labs). I hold 2026 vendor credentials from SailPoint, the NHIM Group, and Saviynt, and I'm preparing for the SC-300 exam.",
   },
 ];
 
@@ -46,7 +46,7 @@ export function AboutView() {
         kicker="Background & Mission"
         icon={Compass}
         title="About me"
-        description="Systems engineering student and SOC-trained security analyst from Barranquilla, focused on Identity and Access Management — and doing it transparently."
+        description="Systems engineering student and SOC-trained security analyst from Barranquilla, focused on Identity and Access Management and identity security — and doing it transparently."
       />
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -180,11 +180,11 @@ export function AboutView() {
             <p className="mt-2 text-xs leading-relaxed text-ink-light">
               Actively seeking a first{" "}
               <strong className="font-semibold text-ink">
-                remote IAM Analyst
+                remote IAM &amp; identity security analyst
               </strong>{" "}
               role — identity lifecycle operations, access governance support,
               or IAM-adjacent service desk with an identity team. Remote-first,
-              with flexible overlap for international time zones.
+              with high overlap of US Eastern working hours.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <button
@@ -203,7 +203,7 @@ export function AboutView() {
       <PdfViewer
         open={cvOpen}
         src={profile.cvUrl}
-        title="CV — Diego Yonoff · IAM Analyst"
+        title="CV — Diego Yonoff · IAM & Identity Security Analyst"
         downloadName="CV_Diego_Yonoff_IAM.pdf"
         onClose={() => setCvOpen(false)}
       />

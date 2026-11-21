@@ -1,9 +1,9 @@
-# Diego Yonoff — IAM Analyst Portfolio
+# Diego Yonoff — IAM & Identity Security Analyst Portfolio
 
 Live site: **<https://dieg0y.github.io>**
 
 Portfolio of Diego Yonoff (Barranquilla, Colombia), positioned for a first remote
-**IAM Analyst** role — Identity & Access Management, with SOC / Blue Team
+**IAM & Identity Security Analyst** role — Identity & Access Management, with SOC / Blue Team
 fundamentals kept strictly as the complementary ITDR layer.
 
 **Dark by default.** The site opens on the ink theme; the header toggle (and a
@@ -15,6 +15,8 @@ This site is built on one non-negotiable rule: **no invented evidence.**
 
 - Every skill is labeled with its real level — `hands-on`, `working knowledge`,
   or `foundational` — with one line explaining where that level comes from.
+  In-progress lab roadmap items stay at `foundational`/`working` until the
+  module lands; then they graduate to `hands-on` with a module link.
 - Every project is labeled `personal` or `academic`; none of it is client work.
 - Certifications only appear with their real status: verified or in progress.
 - Live repository stats are fetched from the public GitHub REST API at runtime;
@@ -71,7 +73,6 @@ public/
   cv-diego-yonoff-iam.pdf  # CV opened by the inline viewer
   images/blog/<post>/      # images belonging to each blog post
   certs/                   # certificate PDFs for the inline viewer
-scripts/generate_cv.py     # regenerates the CV PDF (ReportLab)
 .github/workflows/deploy.yml  # builds & publishes to GitHub Pages
 ```
 
@@ -91,11 +92,9 @@ bun run lint    # ESLint
 
 ## CV
 
-The CV (`public/cv-diego-yonoff-iam.pdf`) is generated with ReportLab:
-
-```bash
-python3 scripts/generate_cv.py
-```
+The CV is a designed document maintained outside the codebase. To update it,
+replace `public/cv-diego-yonoff-iam.pdf` — the hero "View CV" button and the
+About page viewer pick it up automatically (same filename, no code change).
 
 ## Deployment (GitHub Pages)
 

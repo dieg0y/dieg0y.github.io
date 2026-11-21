@@ -64,17 +64,20 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dieg0y.github.io"),
-  title: "Diego Yonoff | IAM Analyst — Identity & Access Management",
+  title: "Diego Yonoff | IAM & Identity Security Analyst — Identity & Access Management",
   description:
-    "Portfolio of Diego Yonoff — IAM analyst based in Barranquilla, Colombia, focused on identity lifecycle (JML), RBAC, access reviews, Microsoft Entra ID and Active Directory, and identity security (ITDR). Open to remote IAM roles.",
+    "Portfolio of Diego Yonoff — IAM & identity security analyst based in Barranquilla, Colombia, focused on identity lifecycle (JML), RBAC, access reviews, Microsoft Entra ID and Active Directory, Okta and Auth0 labs, and identity security (ITDR). Open to remote IAM roles.",
   keywords: [
     "Diego Yonoff",
     "IAM Analyst",
+    "IAM & Identity Security Analyst",
     "Identity and Access Management",
     "Identity Security",
     "ITDR",
     "Microsoft Entra ID",
     "Active Directory",
+    "Okta",
+    "Auth0",
     "RBAC",
     "JML",
     "Access Reviews",
@@ -91,13 +94,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://dieg0y.github.io/",
     siteName: "Diego Yonoff — IAM Portfolio",
-    title: "Diego Yonoff | IAM Analyst — Identity & Access Management",
+    title: "Diego Yonoff | IAM & Identity Security Analyst — Identity & Access Management",
     description:
       "Evidence-based IAM skills, identity-focused projects, labs, and certifications. Seeking a first remote IAM role.",
   },
   twitter: {
     card: "summary",
-    title: "Diego Yonoff | IAM Analyst",
+    title: "Diego Yonoff | IAM & Identity Security Analyst",
     description:
       "Identity & Access Management portfolio — skills, projects, labs, and certifications with honest evidence levels.",
   },
@@ -111,7 +114,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Diego Yonoff Molina",
-  jobTitle: "IAM Analyst",
+  jobTitle: "IAM & Identity Security Analyst",
   description:
     "Systems Engineering student focused on Identity and Access Management (IAM) and Identity Security, seeking a first remote IAM role.",
   address: {
@@ -134,6 +137,8 @@ const personJsonLd = {
     "SCIM",
     "JSON Web Tokens (JWT)",
     "Identity Threat Detection and Response (ITDR)",
+    "Non-Human Identity Management",
+    "FIDO2 and WebAuthn",
     "Microsoft Graph API",
     "PowerShell",
     "Python",

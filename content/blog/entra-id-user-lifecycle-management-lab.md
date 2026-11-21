@@ -76,7 +76,7 @@ This lab allowed me to practice and document the following Identity and Access M
 
 ## What Is Next
 
-The manual, click-by-click version of the lifecycle is done. The next iteration is automating these same flows with the Microsoft Graph API and PowerShell — creating users, managing group membership, and pulling sign-in logs programmatically instead of through the portal. That is the natural step from this lab, and it lines up with the SC-300 exam I am actively studying toward.
+The manual, click-by-click version of the lifecycle is done. The next iteration is exactly that: the [IAM Engineering Labs](https://github.com/dieg0y/iam-engineering-labs) repository — its full roadmap is already published — automating these same flows with the Microsoft Graph API and PowerShell (immediate disablement, refresh-token revocation, orphaned-account cleanup), and extending the work into hybrid Active Directory, Okta federation (SAML 2.0, OIDC PKCE, SCIM 2.0), and Auth0 fine-grained authorization with non-human identities. It also lines up with the SC-300 exam I am actively preparing for.
 
 The full walkthrough with screenshots for every module lives here:
 

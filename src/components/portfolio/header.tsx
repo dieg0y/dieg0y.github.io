@@ -77,7 +77,7 @@ export function PortfolioHeader({ current }: { current: PageKey }) {
               </SheetDescription>
               <nav className="flex flex-col gap-1 px-6 py-8" aria-label="Mobile navigation">
                 <p className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-widest text-brand">
-                  IAM Analyst
+                  IAM &amp; Identity Security Analyst
                 </p>
                 {site.pages.map((item) => (
                   <a

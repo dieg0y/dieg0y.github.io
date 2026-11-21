@@ -26,7 +26,7 @@ const SPEC_ROWS: { label: string; value: string }[] = [
 const STATUS_ROWS: { label: string; value: string }[] = [
   { label: "Availability", value: "Open to remote" },
   { label: "English", value: "B2 · Cambridge verified" },
-  { label: "Evidence", value: "4 public repositories" },
+  { label: "Evidence", value: "5 public repositories" },
   { label: "Base", value: "Barranquilla · UTC-5" },
 ];
 
@@ -203,7 +203,7 @@ export function Hero() {
       <PdfViewer
         open={cvOpen}
         src={profile.cvUrl}
-        title="CV — Diego Yonoff · IAM Analyst"
+        title="CV — Diego Yonoff · IAM & Identity Security Analyst"
         downloadName="CV_Diego_Yonoff_IAM.pdf"
         onClose={() => setCvOpen(false)}
       />

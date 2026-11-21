@@ -33,6 +33,7 @@ interface RepoStat {
 const REPO_NAMES = [
   "VAULTNOTES",
   "entra-id-user-lifecycle-management",
+  "iam-engineering-labs",
   "plazoleta-usuarios",
   "plazoleta-restaurante",
 ] as const;
