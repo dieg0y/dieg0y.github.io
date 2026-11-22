@@ -1,7 +1,7 @@
 ---
 title: "Security+ V7 Through the Eyes of an IAM Analyst"
 excerpt: "This guide maps every IAM-related concept in Security+ V7: AAA, Zero Trust, SAML, RBAC, MFA, PKI, Governance, and Compliance, and explains how they appear in real environments such as Active Directory, Microsoft Entra ID, Okta, and SailPoint."
-date: "2026-11-19"
+date: "2026-11-22"
 tags: ["IAM", "Security+", "CompTIA", "Cybersecurity"]
 cover: "/images/blog/security-plus-through-eyes-iam-analyst/portada.png"
 coverAlt: "Security+ V7 Through the Eyes of an IAM Analyst cover — shield with fingerprint, key, lock and identity icons on dark blue background"
