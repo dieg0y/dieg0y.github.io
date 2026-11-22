@@ -7,13 +7,9 @@ cover: "/images/blog/security-plus-through-eyes-iam-analyst/portada.png"
 coverAlt: "Security+ V7 Through the Eyes of an IAM Analyst cover — shield with fingerprint, key, lock and identity icons on dark blue background"
 ---
 
-<div style="border: 1px solid #cbd5e1; background: #f8fafc; padding: 16px 20px; border-radius: 8px; margin: 8px 0 24px 0;">
-
 **Estimated reading time: 60-75 minutes**
 
 **Bookmark this guide. It is intended to be a complete Security+ to IAM reference, not a quick read.**
-
-</div>
 
 Have you ever wondered what IAM concepts are actually in the famous **CompTIA Security+** certification?
 
@@ -25,8 +21,6 @@ The official Security+ objectives cover a broad range of cybersecurity topics. T
 
 I am an IAM Analyst, and this is **Security+ V7 Through the Eyes of an IAM Analyst**: every IAM concept in Security+ V7, explained in plain English, with the exam logic and the real-world logic. No fluff, no memorization without meaning.
 
-<div style="border-left: 4px solid #2563eb; background: #eff6ff; padding: 20px 24px; border-radius: 8px; margin: 24px 0;">
-
 **KEY TAKEAWAY**
 
 **Security+ is IAM Concepts.**
@@ -34,8 +28,6 @@ I am an IAM Analyst, and this is **Security+ V7 Through the Eyes of an IAM Analy
 **Before someone can operate identity systems, they must understand confidentiality, authentication, authorization, trust, risk, governance, and access control.**
 
 **Security+ teaches the security principles that modern IAM platforms are built on.**
-
-</div>
 
 ## Who This Guide Is For
 
