@@ -9,6 +9,9 @@ NOMBRES EXACTOS QUE LA WEB ESPERA
 - Certificado de Cambridge (Linguaskill):
     linguaskill-diego-yonoff.pdf
 
+- Certificado de SailPoint (Identity Security Leader):
+    sailpoint-identity-security-leader.pdf
+
 - El CV NO va acá: ya vive en public/cv-diego-yonoff-iam.pdf
 
 - Certificados nuevos (SC-300, Security+, etc.):

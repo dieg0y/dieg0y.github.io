@@ -40,7 +40,7 @@ const PAGE_CARDS = [
     href: "#/certifications",
     icon: Award,
     title: "Certifications",
-    text: "Cambridge B2 verified; SailPoint, NHIM, and Saviynt credentials earned 2026; SC-300 in preparation. View certificates right on the page.",
+    text: "SC-300 in preparation; SailPoint, NHIM, and Saviynt identity credentials earned 2026; Cambridge English B2 verified. View certificates right on the page.",
   },
   {
     href: "#/blog",

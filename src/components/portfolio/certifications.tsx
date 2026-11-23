@@ -400,15 +400,22 @@ function CollapsibleCert({
   );
 }
 
+/* Stable download filenames per certificate; anything not listed falls back
+ * to a slug derived from the title. */
+const CERT_DOWNLOAD_NAMES: Record<string, string> = {
+  "Linguaskill General — CEFR B2": "Linguaskill_Diego_Yonoff_Certificate.pdf",
+  "SailPoint Identity Security Leader Credential":
+    "SailPoint_Identity_Security_Leader_Diego_Yonoff.pdf",
+};
+
 export function CertificationsView() {
   const [reportOpen, setReportOpen] = React.useState(false);
-  const [pdfOpen, setPdfOpen] = React.useState(false);
-  const linguaskill = certifications.find((c) => c.showModal);
+  const [pdfCert, setPdfCert] = React.useState<Certification | null>(null);
 
   /** View certificate: inline PDF when uploaded, detailed report otherwise. */
   const openCertificate = async (cert: Certification) => {
     if (cert.pdf && (await pdfExists(cert.pdf))) {
-      setPdfOpen(true);
+      setPdfCert(cert);
     } else if (cert.showModal) {
       setReportOpen(true);
     }
@@ -434,17 +441,18 @@ export function CertificationsView() {
         ))}
       </div>
 
-      {linguaskill ? (
-        <>
-          <LinguaskillReport open={reportOpen} onClose={() => setReportOpen(false)} />
-          <PdfViewer
-            open={pdfOpen}
-            src={linguaskill.pdf ?? ""}
-            title={`${linguaskill.title} — certificate`}
-            downloadName="Linguaskill_Diego_Yonoff_Certificate.pdf"
-            onClose={() => setPdfOpen(false)}
-          />
-        </>
+      <LinguaskillReport open={reportOpen} onClose={() => setReportOpen(false)} />
+      {pdfCert ? (
+        <PdfViewer
+          open
+          src={pdfCert.pdf ?? ""}
+          title={`${pdfCert.title} — certificate`}
+          downloadName={
+            CERT_DOWNLOAD_NAMES[pdfCert.title] ??
+            `${pdfCert.title.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "")}.pdf`
+          }
+          onClose={() => setPdfCert(null)}
+        />
       ) : null}
     </div>
   );

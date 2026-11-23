@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import {
-  BookOpen,
+  Award,
   Compass,
   GraduationCap,
   KeyRound,
@@ -33,7 +33,7 @@ const CHAPTERS = [
   {
     icon: KeyRound,
     title: "Where I'm focused: IAM",
-    text: "Today I'm focused on Identity and Access Management and identity security. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I built VaultNotes to study IAM the way the job actually works, ran the full JML cycle hands-on in a live Entra ID tenant (access reviews and Conditional Access included — you can read the lab walkthrough in my blogs), and I'm now extending the same work into hybrid AD, Okta federation, and Auth0 fine-grained authorization labs (IAM Engineering Labs). I hold 2026 vendor credentials from SailPoint, the NHIM Group, and Saviynt, and I'm preparing for the SC-300 exam.",
+    text: "Today I'm focused on Identity and Access Management and identity security. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I ran the full JML cycle hands-on in a live Entra ID tenant (access reviews and Conditional Access included — you can read the lab walkthrough in my blogs), and I'm now extending the same work into hybrid AD, Okta federation, and Auth0 fine-grained authorization labs (IAM Engineering Labs). I'm preparing for the SC-300 exam, and I hold 2026 vendor credentials from SailPoint, the NHIM Group, and Saviynt.",
   },
 ];
 
@@ -123,12 +123,14 @@ export function AboutView() {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <BookOpen className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                <Award className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
                 <a
-                  href="#/blog"
+                  href={profile.credly}
+                  target="_blank"
+                  rel="noreferrer"
                   className="underline decoration-brand/40 underline-offset-2 transition-colors hover:text-brand"
                 >
-                  My blogs
+                  credly.com/users/dieg0y
                 </a>
               </li>
             </ul>

@@ -143,26 +143,6 @@ function CollapsibleSkillGroup({
                   <p className="mt-1.5 text-xs leading-relaxed text-ink-light/90">
                     <EvidenceText text={item.evidence} />
                   </p>
-                  {item.links && item.links.length > 0 ? (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {item.links.map((link) => (
-                        <a
-                          key={link.url}
-                          href={link.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-brand/30 bg-brand/5 px-3 py-1 font-mono text-[10px] font-semibold text-brand transition-colors hover:border-brand hover:bg-brand/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                          aria-label={`${link.label} (opens in a new tab)`}
-                        >
-                          <ExternalLink
-                            className="h-3 w-3 shrink-0"
-                            aria-hidden="true"
-                          />
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
                 </li>
               ))}
             </ul>

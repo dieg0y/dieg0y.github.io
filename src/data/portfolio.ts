@@ -51,6 +51,7 @@ interface Profile {
   githubHandle: string;
   linkedin: string;
   linkedinHandle: string;
+  credly: string;
   cvUrl: string;
   /** Inline-viewable CV (same file — opened in the on-site PDF viewer) */
   summary: string;
@@ -70,6 +71,7 @@ export const profile: Profile = {
   githubHandle: "@dieg0y",
   linkedin: "https://www.linkedin.com/in/diegoyonoff/",
   linkedinHandle: "in/diegoyonoff",
+  credly: "https://www.credly.com/users/dieg0y",
   cvUrl: "/cv-diego-yonoff-iam.pdf",
   summary:
     "Systems Engineering student in Barranquilla, Colombia, building a focused career in Identity and Access Management and Identity Security. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC, access reviews, and identity threats — practice it hands-on in a live Microsoft Entra ID tenant, and I'm extending the same discipline into Okta federation and Auth0 fine-grained authorization labs. Every skill on this site carries its real evidence level: hands-on, working knowledge, or foundational.",
@@ -86,9 +88,8 @@ export const profile: Profile = {
 interface SkillItem {
   name: string;
   level: SkillLevel;
+  /** one line of evidence — project names inside the text link to their repos */
   evidence: string;
-  /** direct links to the exact evidence (lab module walkthroughs, repo folders) */
-  links?: { label: string; url: string }[];
 }
 
 export interface SkillGroup {
@@ -109,22 +110,12 @@ export const skillGroups: SkillGroup[] = [
         level: "hands-on",
         evidence:
           "Ran the complete Joiner–Mover–Leaver cycle in a live Entra ID tenant — onboarding, promotion, and offboarding — in the Entra ID User Lifecycle Lab, on top of simulated ticket practice. The PowerShell + Microsoft Graph automation of the same cycle is in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Lab: Mover & Leaver module",
-            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/05-mover-and-leaver-promotion-and-offboarding",
-          },
-          {
-            label: "Roadmap: automated JML module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/01-microsoft-entra-ad/03-user-lifecycle-management-jml",
-          },
-        ],
       },
       {
         name: "RBAC & least privilege",
         level: "hands-on",
         evidence:
-          "Implemented role-based endpoint authorization in Spring Security (plazoleta), built an RBAC analyzer tool in VaultNotes, and enforced group-based access with least-privilege group policies in the Entra ID User Lifecycle Lab.",
+          "Implemented role-based endpoint authorization in Spring Security (plazoleta), built an RBAC analyzer tool, and enforced group-based access with least-privilege group policies in the Entra ID User Lifecycle Lab.",
       },
       {
         name: "Separation of duties (SoD)",
@@ -136,25 +127,13 @@ export const skillGroups: SkillGroup[] = [
         name: "Access reviews & campaigns",
         level: "hands-on",
         evidence:
-          "Ran a real Entra ID Access Review — justification required, My Access reviewer flow, and verified results — plus an access-review simulation in VaultNotes.",
-        links: [
-          {
-            label: "Lab: Access Review module",
-            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/06-access-review",
-          },
-        ],
+          "Ran a real Entra ID Access Review — justification required, My Access reviewer flow, and verified results — plus an access-review simulation.",
       },
       {
         name: "Provisioning / deprovisioning",
         level: "hands-on",
         evidence:
           "Provisioned and deprovisioned accounts hands-on in the Entra ID User Lifecycle Lab — user creation with job attributes, password resets, disabling and re-enabling — and documented granting and revoking runbooks with deprovisioning checklists.",
-        links: [
-          {
-            label: "Lab: password, disable & re-enable module",
-            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/03-reset-password-disable-and-re-enable-an-account",
-          },
-        ],
       },
       {
         name: "IGA concepts (role models, role mining)",
@@ -167,12 +146,6 @@ export const skillGroups: SkillGroup[] = [
         level: "hands-on",
         evidence:
           "Completed an AD access-audit home lab, documented hygiene campaigns (stale accounts, orphaned entitlements), and audited Entra ID sign-in logs — interactive sign-ins, failures, and Conditional Access outcomes.",
-        links: [
-          {
-            label: "Lab: sign-in logs module",
-            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/04-sign-in-logs-audit-and-monitoring",
-          },
-        ],
       },
     ],
   },
@@ -185,43 +158,25 @@ export const skillGroups: SkillGroup[] = [
         name: "Active Directory",
         level: "hands-on",
         evidence:
-          "Home-lab audit project (users, groups, SIDs, stale access); built AD account tooling and troubleshooting guides in VaultNotes.",
+          "Home-lab audit project (users, groups, SIDs, stale access); built AD account tooling and troubleshooting guides.",
       },
       {
         name: "Hybrid identity & Entra Connect",
         level: "foundational",
         evidence:
           "Password Hash Sync, Seamless SSO, and the ms-DS-ConsistencyGuid source anchor studied; the hybrid sync lab — tiered OUs, OU filtering, Tier-0 exclusion — is in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: hybrid identity module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/01-microsoft-entra-ad/02-hybrid-identity-entra-connect",
-          },
-        ],
       },
       {
         name: "Privileged Identity Management (PIM / JIT)",
         level: "foundational",
         evidence:
           "Time-bound admin roles and just-in-time elevation studied; the Conditional Access + PIM governance lab is in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: CA & PIM module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/01-microsoft-entra-ad/04-conditional-access-pim-governance",
-          },
-        ],
       },
       {
         name: "Microsoft Entra ID",
         level: "hands-on",
         evidence:
           "Administered a live tenant end to end in the Entra ID User Lifecycle Lab — users, security groups, sign-in logs, access reviews, and Conditional Access — on top of structured study of SSO modes, app roles, and multitenancy.",
-        links: [
-          {
-            label: "Lab repository",
-            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management",
-          },
-        ],
       },
       {
         name: "Microsoft Graph API",
@@ -233,31 +188,19 @@ export const skillGroups: SkillGroup[] = [
         name: "PowerShell",
         level: "working",
         evidence:
-          "IAM automation study track (ForEach, filtering, CSV pipelines) and a PowerShell analysis tool in VaultNotes.",
+          "IAM automation study track (ForEach, filtering, CSV pipelines) and a PowerShell account-analysis tool.",
       },
       {
         name: "MFA & modern authentication",
         level: "hands-on",
         evidence:
           "Enforced MFA through Conditional Access policies in the Entra ID User Lifecycle Lab; deep study of NIST SP 800-63-4 guidance, MFA fatigue, and token theft scenarios. FIDO2/WebAuthn phishing-resistant deployment is in progress in the Okta module of the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: phishing-resistant MFA module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/02-okta-workforce-identity/01-adaptive-sso-phishing-resistant-mfa",
-          },
-        ],
       },
       {
         name: "Conditional Access",
         level: "hands-on",
         evidence:
           "Created policies in a live tenant — MFA and compliant-device grants, report-only rollout, and a break-glass admin excluded from the master policy.",
-        links: [
-          {
-            label: "Lab: Break Glass & Conditional Access module",
-            url: "https://github.com/dieg0y/entra-id-user-lifecycle-management/tree/main/07-break-glass-and-conditional-access",
-          },
-        ],
       },
     ],
   },
@@ -277,12 +220,6 @@ export const skillGroups: SkillGroup[] = [
         level: "working",
         evidence:
           "Protocol-level study including flows, ROPC deprecation (RFC 9700), and JWT signature validation. Authorization Code + PKCE and Client Credentials flows are being implemented in the Okta OIDC and Auth0 M2M modules of the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: OIDC PKCE module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/02-okta-workforce-identity/02-oidc-federation",
-          },
-        ],
       },
       {
         name: "SSO & federation",
@@ -295,24 +232,12 @@ export const skillGroups: SkillGroup[] = [
         level: "foundational",
         evidence:
           "Assertions, bindings, and IdP/SP trust studied. SP-initiated SAML 2.0 federation (RSA-SHA256) with XML assertion inspection is in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: SAML federation module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/02-okta-workforce-identity/03-saml-federation",
-          },
-        ],
       },
       {
         name: "SCIM",
         level: "foundational",
         evidence:
           "Provisioning schema and endpoints studied (RFC 7643/7644). Automated downstream lifecycle — POST /Users, PATCH deactivation — is in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: SCIM provisioning module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/02-okta-workforce-identity/04-scim-lifecycle-provisioning",
-          },
-        ],
       },
     ],
   },
@@ -331,7 +256,7 @@ export const skillGroups: SkillGroup[] = [
         name: "KQL & log analysis",
         level: "hands-on",
         evidence:
-          "Detection queries and log correlation practiced in Blue Team labs; KQL references built into VaultNotes.",
+          "Detection queries and log correlation practiced in Blue Team labs, with a KQL reference library built as study tooling.",
       },
       {
         name: "Alert triage & investigation",
@@ -343,13 +268,13 @@ export const skillGroups: SkillGroup[] = [
         name: "MITRE ATT&CK mapping",
         level: "working",
         evidence:
-          "Mapped lab adversary behavior to ATT&CK; built an ATT&CK explorer tool in VaultNotes.",
+          "Mapped lab adversary behavior to ATT&CK; built an ATT&CK explorer tool.",
       },
       {
         name: "SIEM concepts (Sentinel, Splunk)",
         level: "working",
         evidence:
-          "Lab exposure through security operations study; detection and connector guidance documented in VaultNotes.",
+          "Lab exposure through security operations study, with detection and connector guidance documented as study notes.",
       },
     ],
   },
@@ -363,36 +288,18 @@ export const skillGroups: SkillGroup[] = [
         level: "foundational",
         evidence:
           "Adaptive SSO, phishing-resistant FIDO2 MFA, network zones, and SP-initiated federation studied; the full Okta track — SAML, OIDC PKCE, SCIM — is in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: Okta lab track",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/02-okta-workforce-identity",
-          },
-        ],
       },
       {
         name: "Auth0 & fine-grained authorization (ReBAC)",
         level: "foundational",
         evidence:
           "CIAM study underway — RS256/JWKS validation, RBAC scopes, and OpenFGA relationship models; the FastAPI middleware, FGA, and M2M modules are in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: Auth0 & FGA track",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/03-auth0-customer-m2m-identity",
-          },
-        ],
       },
       {
         name: "Non-human identities (NHI) & M2M tokens",
         level: "foundational",
         evidence:
           "NHIM Fundamentals credential earned (2026); token lifecycle, secret management, and workload identity governance studied — the Client Credentials M2M module is in progress in the IAM Engineering Labs.",
-        links: [
-          {
-            label: "Roadmap: NHI & M2M module",
-            url: "https://github.com/dieg0y/iam-engineering-labs/tree/main/03-auth0-customer-m2m-identity/03-m2m-non-human-identity-auth",
-          },
-        ],
       },
       {
         name: "AWS IAM",
@@ -410,7 +317,7 @@ export const skillGroups: SkillGroup[] = [
         name: "Enterprise IGA platforms (SailPoint, Saviynt)",
         level: "foundational",
         evidence:
-          "Workforce identity and IGA platform architecture studied — SailPoint Identity Security Leader and Saviynt Identity Security for AI Age coursework completed via 2026 vendor credentials; no administrator experience.",
+          "Workforce identity and IGA platform architecture studied — the SailPoint Identity Security Leader credential (verified, Nov 2026) and the Saviynt Identity Security for AI Age credential earned through vendor coursework; no administrator experience.",
       },
     ],
   },
@@ -524,23 +431,32 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "vaultnotes",
-    title: "VaultNotes",
-    tagline: "Offline-first cybersecurity knowledge platform with a dedicated IAM pillar",
+    id: "iam-engineering-labs",
+    title: "IAM Engineering Labs",
+    tagline: "Multi-platform identity lab program — hybrid AD & Entra, Okta federation, Auth0 ReBAC & NHI (in progress)",
     description:
-      "A local-first, 100% offline PWA I built to study IAM the way the job actually works. Its IAM pillar bundles 50 simulated identity tickets, 50 knowledge-base articles, 50 runbooks, and 30 troubleshooting guides — covering JML, Active Directory, Entra ID, Graph automation, SSO & federation, MFA, IGA, PAM, ITDR, cloud IAM, Zero Trust, and GRC.",
+      "An actively-built lab program that extends my Entra ID lifecycle work across three platforms: hybrid Active Directory with Entra Connect sync (tiered OUs, AGDLP, bulk CSV onboarding, PHS with OU filtering), Okta workforce federation (adaptive SSO with phishing-resistant FIDO2, OIDC PKCE, SP-initiated SAML 2.0, SCIM 2.0 provisioning), and Auth0 customer identity (RS256/JWKS validation, OpenFGA fine-grained authorization, Client Credentials M2M with non-human identity governance). The roadmap with all eleven modules is published; each folder receives its walkthrough, scripts, and evidence as the lab lands.",
     classification: "iam",
     type: "personal",
     featured: true,
-    repo: "https://github.com/dieg0y/VAULTNOTES",
-    tags: ["TypeScript", "Next.js 16", "React 19", "Dexie / IndexedDB", "PWA", "Zod", "Zustand"],
-    highlights: [
-      "IAM tools I coded: JWT decoder, SID/RID analyzer, LDAP DN parser, and RBAC analyzer",
-      "IAM attack explorer with 102 documented identity attack techniques and a 203-entry vulnerability catalog",
-      "Ticket simulations for access reviews, JML cases, and identity troubleshooting with closure notes",
-      "Offline ZIP backup system with strict Zod validation, anti zip-bomb checks, and DOMPurify sanitization",
+    repo: "https://github.com/dieg0y/iam-engineering-labs",
+    tags: [
+      "Microsoft Entra ID",
+      "Okta",
+      "Auth0 / FGA",
+      "SAML 2.0",
+      "OIDC / OAuth 2.0",
+      "SCIM 2.0",
+      "Non-Human Identity",
     ],
-    stats: { language: "TypeScript", updatedAt: "2026-10-29T17:56:52Z" },
+    highlights: [
+      "Hybrid AD & Entra Connect: tiered OU hierarchy with AGDLP, GPO auditing, idempotent PowerShell CSV onboarding, PHS + Seamless SSO with ms-DS-ConsistencyGuid",
+      "Automated JML with PowerShell + Microsoft Graph: immediate disablement, refresh-token revocation, orphaned-account cleanup, and Entitlement Management access packages",
+      "Okta federation: FIDO2 with network zones, SP-initiated SAML (RSA-SHA256), OIDC PKCE with custom claims, and SCIM lifecycle operations (POST /Users, PATCH active:false)",
+      "Auth0 & FGA: FastAPI RS256/JWKS middleware with RBAC scopes, multi-tenant ReBAC (organization → folder → document), and M2M Client Credentials with cached short-lived tokens",
+      "Security-first from day one: zero secrets committed, sanitized artifacts, and skills on this site only go hands-on as each module is completed",
+    ],
+    stats: { updatedAt: "2026-11-21T23:03:33Z" },
   },
   {
     id: "entra-lifecycle-lab",
@@ -568,31 +484,22 @@ export const projects: Project[] = [
     stats: { updatedAt: "2026-11-15T03:22:42Z" },
   },
   {
-    id: "iam-engineering-labs",
-    title: "IAM Engineering Labs",
-    tagline: "Multi-platform identity lab program — hybrid AD & Entra, Okta federation, Auth0 ReBAC & NHI (in progress)",
+    id: "vaultnotes",
+    title: "VaultNotes",
+    tagline: "Offline-first cybersecurity knowledge platform with a dedicated IAM pillar",
     description:
-      "An actively-built lab program that extends my Entra ID lifecycle work across three platforms: hybrid Active Directory with Entra Connect sync (tiered OUs, AGDLP, bulk CSV onboarding, PHS with OU filtering), Okta workforce federation (adaptive SSO with phishing-resistant FIDO2, OIDC PKCE, SP-initiated SAML 2.0, SCIM 2.0 provisioning), and Auth0 customer identity (RS256/JWKS validation, OpenFGA fine-grained authorization, Client Credentials M2M with non-human identity governance). The roadmap with all eleven modules is published; each folder receives its walkthrough, scripts, and evidence as the lab lands.",
+      "A local-first, 100% offline PWA I built to study IAM the way the job actually works. Its IAM pillar bundles 50 simulated identity tickets, 50 knowledge-base articles, 50 runbooks, and 30 troubleshooting guides — covering JML, Active Directory, Entra ID, Graph automation, SSO & federation, MFA, IGA, PAM, ITDR, cloud IAM, Zero Trust, and GRC.",
     classification: "iam",
     type: "personal",
-    repo: "https://github.com/dieg0y/iam-engineering-labs",
-    tags: [
-      "Microsoft Entra ID",
-      "Okta",
-      "Auth0 / FGA",
-      "SAML 2.0",
-      "OIDC / OAuth 2.0",
-      "SCIM 2.0",
-      "Non-Human Identity",
-    ],
+    repo: "https://github.com/dieg0y/VAULTNOTES",
+    tags: ["TypeScript", "Next.js 16", "React 19", "Dexie / IndexedDB", "PWA", "Zod", "Zustand"],
     highlights: [
-      "Hybrid AD & Entra Connect: tiered OU hierarchy with AGDLP, GPO auditing, idempotent PowerShell CSV onboarding, PHS + Seamless SSO with ms-DS-ConsistencyGuid",
-      "Automated JML with PowerShell + Microsoft Graph: immediate disablement, refresh-token revocation, orphaned-account cleanup, and Entitlement Management access packages",
-      "Okta federation: FIDO2 with network zones, SP-initiated SAML (RSA-SHA256), OIDC PKCE with custom claims, and SCIM lifecycle operations (POST /Users, PATCH active:false)",
-      "Auth0 & FGA: FastAPI RS256/JWKS middleware with RBAC scopes, multi-tenant ReBAC (organization → folder → document), and M2M Client Credentials with cached short-lived tokens",
-      "Security-first from day one: zero secrets committed, sanitized artifacts, and skills on this site only go hands-on as each module is completed",
+      "IAM tools I coded: JWT decoder, SID/RID analyzer, LDAP DN parser, and RBAC analyzer",
+      "IAM attack explorer with 102 documented identity attack techniques and a 203-entry vulnerability catalog",
+      "Ticket simulations for access reviews, JML cases, and identity troubleshooting with closure notes",
+      "Offline ZIP backup system with strict Zod validation, anti zip-bomb checks, and DOMPurify sanitization",
     ],
-    stats: { updatedAt: "2026-11-21T23:03:33Z" },
+    stats: { language: "TypeScript", updatedAt: "2026-10-29T17:56:52Z" },
   },
   {
     id: "plazoleta",
@@ -640,43 +547,40 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
-    title: "Linguaskill General — CEFR B2",
-    issuer: "Cambridge Assessment English",
-    status: "verified",
-    statusLabel: "Verified certificate",
-    headline: "Average score 172 (B2) · Listening C1",
+    title: "Microsoft SC-300 — Identity and Access Administrator",
+    issuer: "Microsoft",
+    status: "in-progress",
+    statusLabel: "In progress",
+    headline: "Exam preparation",
     description:
-      "Official Cambridge English proficiency certificate. It supports the part of the job I care about most: working in English-speaking remote teams — reading technical documentation, writing access-review and incident notes, and collaborating across time zones.",
-    details: [
-      { label: "Average score", value: "172 — CEFR B2" },
-      { label: "Listening", value: "180+ (C1)" },
-      { label: "Reading", value: "177 (B2)" },
-      { label: "Writing", value: "169 (B2)" },
-      { label: "Speaking", value: "158 (B1)" },
-      { label: "Organisation", value: "Open English" },
-      { label: "Centre / Ref", value: "UX790" },
-    ],
+      "The exam I am actively preparing for — user lifecycle, Entra ID governance, access reviews, and Conditional Access at administrator depth. It is the spine of my current IAM study path, and my Entra ID labs are the hands-on practice ground for its core domains.",
     bullets: [
-      "Technical reporting and documentation in English",
-      "Remote-team collaboration across global time zones",
+      "Implement user & group lifecycle in Entra ID",
+      "Access reviews, Conditional Access, and identity governance",
+      "Identity protection and workload identities",
     ],
-    showModal: true,
-    pdf: "/certs/linguaskill-diego-yonoff.pdf",
+    link: "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/",
+    linkLabel: "Microsoft SC-300 curriculum",
   },
   {
-    title: "Identity Security Leader",
-    issuer: "SailPoint",
+    title: "SailPoint Identity Security Leader Credential",
+    issuer: "SailPoint Technologies",
     status: "verified",
-    statusLabel: "Verified credential · 2026",
-    headline: "Earned 2026",
+    statusLabel: "Verified credential · Nov 2026",
+    headline: "Credential ID bbirbiuai6nu · Issued Nov 22, 2026",
     description:
-      "SailPoint Identity University credential covering the identity security model end to end — governance, access certification, and how an IGA platform operationalizes them. It anchors the IGA platform study track in my Skills matrix and pairs with the IGA concepts I practice in VaultNotes.",
-    bullets: [
-      "Identity governance and access certification workflows at platform level",
-      "SailPoint IdentityIQ foundations and architecture",
+      "SailPoint credential confirming the knowledge covered in the Identity Security Leader training path — the foundational identity security industry knowledge needed to successfully lead an identity security program. It anchors the IGA platform study track in my Skills matrix.",
+    details: [
+      { label: "Credential ID", value: "bbirbiuai6nu" },
+      { label: "Issued", value: "November 22, 2026" },
+      { label: "Issuing organization", value: "SailPoint Technologies" },
     ],
-    link: "https://university.sailpoint.com/path/identity-security-leader",
-    linkLabel: "SailPoint Identity University — program",
+    bullets: [
+      "Foundational identity security industry knowledge for leading an identity security program",
+      "Identity governance, access certification, and IGA platform concepts",
+    ],
+    showModal: true,
+    pdf: "/certs/sailpoint-identity-security-leader.pdf",
   },
   {
     title: "NHIM Fundamentals",
@@ -709,20 +613,28 @@ export const certifications: Certification[] = [
     linkLabel: "Saviynt certification page",
   },
   {
-    title: "Microsoft SC-300 — Identity and Access Administrator",
-    issuer: "Microsoft",
-    status: "in-progress",
-    statusLabel: "In progress",
-    headline: "Exam preparation",
+    title: "Linguaskill General — CEFR B2",
+    issuer: "Cambridge Assessment English",
+    status: "verified",
+    statusLabel: "Verified certificate",
+    headline: "Average score 172 (B2) · Listening C1",
     description:
-      "The exam I am actively preparing for — user lifecycle, Entra ID governance, access reviews, and Conditional Access at administrator depth. It is the spine of my current IAM study path, and my Entra ID labs are the hands-on practice ground for its core domains.",
-    bullets: [
-      "Implement user & group lifecycle in Entra ID",
-      "Access reviews, Conditional Access, and identity governance",
-      "Identity protection and workload identities",
+      "Official Cambridge English proficiency certificate. It supports the part of the job I care about most: working in English-speaking remote teams — reading technical documentation, writing access-review and incident notes, and collaborating across time zones.",
+    details: [
+      { label: "Average score", value: "172 — CEFR B2" },
+      { label: "Listening", value: "180+ (C1)" },
+      { label: "Reading", value: "177 (B2)" },
+      { label: "Writing", value: "169 (B2)" },
+      { label: "Speaking", value: "158 (B1)" },
+      { label: "Organisation", value: "Open English" },
+      { label: "Centre / Ref", value: "UX790" },
     ],
-    link: "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/",
-    linkLabel: "Microsoft SC-300 curriculum",
+    bullets: [
+      "Technical reporting and documentation in English",
+      "Remote-team collaboration across global time zones",
+    ],
+    showModal: true,
+    pdf: "/certs/linguaskill-diego-yonoff.pdf",
   },
 ];
 
