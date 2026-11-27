@@ -807,7 +807,7 @@ Evidence Preservation means you do not wipe a compromised laptop before Security
 
 ## Scripting Languages
 
-**Exam:** Core 2 - Operating systems, 28 percent, plus Operational procedures, 21 percent
+**Exam:** Core 2 - Operating Systems, 28 percent, plus Operational procedures, 21 percent
 
 **Why it matters for IAM:** Automation is a key skill for any IAM Administrator or Analyst.
 
@@ -849,7 +849,7 @@ A script that provisions a user should log what it did, handle errors, and be sc
 
 ## Scripting Use Cases
 
-**Exam:** Core 2 - Operating systems, 28 percent, plus Operational procedures, 21 percent
+**Exam:** Core 2 - Operating Systems, 28 percent, plus Operational procedures, 21 percent
 
 **Why it matters for IAM:** Modern IAM environments depend on automation for provisioning, reporting, and governance.
 
