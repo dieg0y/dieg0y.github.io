@@ -246,7 +246,7 @@ export function BlogIndexView({ articles }: { articles: Article[] }) {
               <span className="block font-serif text-lg font-bold leading-snug text-ink transition-colors group-hover:text-brand sm:text-xl">
                 {article.title}
               </span>
-              <span className="mt-1.5 block text-sm leading-relaxed text-ink-light line-clamp-2">
+              <span className="mt-1.5 text-sm leading-relaxed text-ink-light line-clamp-2">
                 {article.excerpt}
               </span>
               <span className="mt-2 inline-flex items-center gap-1.5 font-mono text-xs font-bold text-brand">
