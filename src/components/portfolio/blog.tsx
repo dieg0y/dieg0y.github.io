@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { Element } from "hast";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -33,6 +34,23 @@ function extractText(node: React.ReactNode): string {
 }
 
 /**
+ * The long-form study guides embed diagrams with the shorthand
+ * `[caption](/images/blog/<post>/diagram.png)` — a markdown *link* whose
+ * target is a local image. Detects such a paragraph (exactly one link,
+ * pointing at a file inside /images/) so it can render as a real figure
+ * instead of a navigation link.
+ */
+function imageLinkFromParagraph(node?: Element): string | null {
+  if (!node || node.children.length !== 1) return null;
+  const only = node.children[0];
+  if (only.type !== "element" || only.tagName !== "a") return null;
+  const href = only.properties?.href;
+  if (typeof href !== "string") return null;
+  if (!href.startsWith("/images/")) return null;
+  return /\.(png|jpe?g|gif|webp|svg)$/i.test(href) ? href : null;
+}
+
+/**
  * Markdown render overrides: give h2/h3 a stable DOM id (same slug used by
  * the TOC extractor) plus scroll-margin so anchor jumps clear the sticky bar.
  */
@@ -47,6 +65,28 @@ const markdownComponents: Components = {
       {children}
     </h3>
   ),
+  // A paragraph that is exactly `[caption](/images/blog/…/img.png)` renders
+  // as an embedded diagram with the caption below it, not as a text link.
+  p: ({ children, node }) => {
+    const src = imageLinkFromParagraph(node);
+    if (src) {
+      return (
+        <figure className="my-8">
+          <img
+            src={src}
+            alt={extractText(children)}
+            className="mx-auto rounded-xl border border-ink/10 shadow-sm"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption className="mt-3 text-center text-[13px] leading-relaxed text-ink-light">
+            {extractText(children)}
+          </figcaption>
+        </figure>
+      );
+    }
+    return <p>{children}</p>;
+  },
   // External links open in a new tab so the portfolio stays open behind them
   a: ({ href, children }) => {
     const external = typeof href === "string" && /^https?:\/\//.test(href);

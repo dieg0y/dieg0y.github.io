@@ -33,7 +33,7 @@ const CHAPTERS = [
   {
     icon: KeyRound,
     title: "Where I'm focused: IAM",
-    text: "Today I'm focused on Identity and Access Management and identity security. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I ran the full JML cycle hands-on in a live Entra ID tenant (access reviews and Conditional Access included — you can read the lab walkthrough in my blogs), and I'm now extending the same work into hybrid AD, Okta federation, and Auth0 fine-grained authorization labs (IAM Engineering Labs). I'm preparing for the SC-300 exam, and I hold 2026 vendor credentials from SailPoint, the NHIM Group, and Saviynt.",
+    text: "Today I'm focused on Identity and Access Management and identity security. I study the identity lifecycle end to end — joiner/mover/leaver, RBAC and least privilege, access reviews, and identity governance — alongside the Microsoft identity stack (Active Directory, Entra ID) and the protocols that move identity between systems (OAuth 2.0/OIDC, SAML, SCIM, JWT). I ran the full JML cycle hands-on in a live Entra ID tenant (access reviews and Conditional Access included — you can read the lab walkthrough in my blogs), and I'm now extending the same work into hybrid AD, Okta federation, and Auth0 fine-grained authorization labs (IAM Engineering Labs). I'm preparing for the SC-300 exam, and I hold 2026 vendor credentials from SailPoint, NHIM (Non-Human Identity Academy), and Saviynt.",
   },
 ];
 

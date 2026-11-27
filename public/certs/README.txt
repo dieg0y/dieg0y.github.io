@@ -12,6 +12,12 @@ NOMBRES EXACTOS QUE LA WEB ESPERA
 - Certificado de SailPoint (Identity Security Leader):
     sailpoint-identity-security-leader.pdf
 
+- Certificado de Saviynt (Identity Security for AI Age):
+    saviynt-identity-security-for-ai-age.pdf
+
+- Certificado de NHIM (Non-Human Identity Fundamentals):
+    nhim-fundamentals.pdf
+
 - El CV NO va acá: ya vive en public/cv-diego-yonoff-iam.pdf
 
 - Certificados nuevos (SC-300, Security+, etc.):

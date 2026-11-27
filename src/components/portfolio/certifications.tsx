@@ -406,6 +406,9 @@ const CERT_DOWNLOAD_NAMES: Record<string, string> = {
   "Linguaskill General — CEFR B2": "Linguaskill_Diego_Yonoff_Certificate.pdf",
   "SailPoint Identity Security Leader Credential":
     "SailPoint_Identity_Security_Leader_Diego_Yonoff.pdf",
+  "NHIM Fundamentals": "Non_Human_Identity_Fundamentals_Diego_Yonoff.pdf",
+  "Saviynt Identity Security for AI Age":
+    "Saviynt_Identity_Security_for_AI_Age_Diego_Yonoff.pdf",
 };
 
 export function CertificationsView() {
