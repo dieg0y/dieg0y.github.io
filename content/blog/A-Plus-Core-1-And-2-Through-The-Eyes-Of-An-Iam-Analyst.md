@@ -1,7 +1,7 @@
 ---
 title: "A+ Core 1 & 2 Through the Eyes of an IAM Analyst"
-excerpt: "Most people see A+ as a hardware and help desk certification. What many don't realize is that it introduces the operational, authentication, Active Directory, automation, and identity foundations that many IAM professionals use every day. This guide brings those concepts together into a single IAM-focused roadmap and explains how they appear in environments built on Active Directory, Microsoft Entra ID, Okta, and modern identity platforms."
-date: "2026-11-19"
+excerpt: "Most people see A+ as a hardware and help desk certification. This guide maps every IAM-related concept in A+ Core 1 & 2 — operations, authentication, Active Directory, automation, governance — and how they appear in real environments such as Entra ID and Okta."
+date: "2026-11-27"
 tags: ["IAM", "A+", "CompTIA", "Cybersecurity"]
 cover: "/images/blog/a-plus-through-eyes-iam-analyst/portada.webp"
 coverAlt: "A+ Core 1 and 2 Through the Eyes of an IAM Analyst cover - shield with fingerprint, key, laptop and identity icons on dark blue background"
@@ -807,7 +807,7 @@ Evidence Preservation means you do not wipe a compromised laptop before Security
 
 ## Scripting Languages
 
-**Exam:** Core 2 - Operating Systems, 28 percent, plus Operational procedures, 21 percent
+**Exam:** Core 2 - Operating systems, 28 percent, plus Operational procedures, 21 percent
 
 **Why it matters for IAM:** Automation is a key skill for any IAM Administrator or Analyst.
 
@@ -849,7 +849,7 @@ A script that provisions a user should log what it did, handle errors, and be sc
 
 ## Scripting Use Cases
 
-**Exam:** Core 2 - Operating Systems, 28 percent, plus Operational procedures, 21 percent
+**Exam:** Core 2 - Operating systems, 28 percent, plus Operational procedures, 21 percent
 
 **Why it matters for IAM:** Modern IAM environments depend on automation for provisioning, reporting, and governance.
 
