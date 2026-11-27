@@ -19,7 +19,7 @@ Think of this guide as an IAM-focused companion to A+.
 
 The official A+ objectives cover a broad range of IT support topics. This guide extracts, connects, and explains all identity-related concepts in a single place, showing how they relate to real IAM work in Active Directory, Microsoft Entra ID, Okta, SailPoint, and modern identity platforms.
 
-This is **A+ Core 1 & 2 Through the Eyes of an IAM Analyst**: every IAM concept in A+ V15 explained in plain English, with the exam logic and the real-world logic.
+I am an IAM Analyst, and this is **A+ Core 1 & 2 Through the Eyes of an IAM Analyst**: every IAM concept in A+ V15, explained in plain English, with the exam logic and the real-world logic. No fluff, no memorization without meaning.
 
 **KEY TAKEAWAY**
 
@@ -28,6 +28,14 @@ This is **A+ Core 1 & 2 Through the Eyes of an IAM Analyst**: every IAM concept 
 **Before someone becomes an IAM Analyst, they usually learn user support, Active Directory, devices, troubleshooting, governance, and automation.**
 
 **A+ teaches the operational foundation that modern IAM teams rely on every day.**
+
+## Who This Guide Is For
+
+- A+ students interested in IAM
+- Help Desk technicians transitioning into Identity
+- Desktop Support professionals
+- System Administrators exploring IAM
+- Future IAM Analysts and Identity Engineers
 
 ## Table of Contents
 
@@ -72,14 +80,6 @@ If you are a recruiter, a hiring manager, or a teammate trying to understand wha
 - Incident Response
 
 Each skill below is explained with what A+ wants you to know, why it matters for IAM work, and a real example from tools like Active Directory, Microsoft Entra ID, Okta, or SailPoint. If you can explain and work with these concepts, you already understand many of the operational foundations behind modern IAM environments.
-
-## Who This Guide Is For
-
-- A+ students interested in IAM
-- Help Desk technicians transitioning into Identity
-- Desktop Support professionals
-- System Administrators exploring IAM
-- Future IAM Analysts and Identity Engineers
 
 ## How to Use This Post: Where Each Topic Lives in A+ V15
 
@@ -927,72 +927,6 @@ Example: A laptop is stolen. BitLocker with TPM protects the drive. The thief ca
 
 ---
 
-## What an IAM Analyst Actually Does With All This
-
-Theory is nice. Here is what a week in IAM looks like when you start from A+:
-
-**Monday:** Help desk tickets. Password resets, unlocks, access requests. You check Active Directory, check group membership, check lockout reason, and document.
-
-**Tuesday:** Joiner automation. 8 new hires from HR auto-provisioned with PowerShell, with correct OU, groups, and MFA enrollment. You verify each one.
-
-**Wednesday:** Troubleshoot SSO. A new app fails because DNS CNAME is wrong. You check DNS, fix the CNAME, test SSO, and document.
-
-**Thursday:** Device compliance. You check MDM for non-compliant devices, block them with Conditional Access, and help users enroll and encrypt.
-
-**Friday:** Offboarding. 2 leavers deprovisioned, sessions revoked, devices wiped, audit log exported. You update the Risk Register and close tickets.
-
-That is A+ in real life: Active Directory, DNS, ports, scripting, ticketing, asset management, change management, and incident response, every day, all feeding IAM.
-
-If you want to break into IAM, do not just memorize hardware. Learn to explain why each control exists and what happens if you skip it. That is what interviewers and auditors want to hear.
-
-Everything above explains the concepts. Everything below helps you pass the exam.
-
-## A+ V15 Exam Cheat Sheet: IAM by Exam Domain
-
-Use this to review before the exam. No domain numbers, just where it lives in V15:
-
-**Core 1 - Mobile devices, 13 percent**
-- **MDM =** BYOD is employee owned, COPE is company owned, personally enabled. Enrollment, compliance, app management.
-
-**Core 1 - Networking, 23 percent**
-- **DNS =** A is IPv4, CNAME is alias, MX is mail, TXT is verification. SPF is who can send, DKIM is did it change, DMARC is what to do if it fails.
-- **Ports =** DNS 53, Kerberos 88, LDAP 389, LDAPS 636, HTTPS 443, SMB 445, RDP 3389.
-- **Network =** Workgroup is peer-to-peer, Domain is centralized. Identity-Centric Networking uses who you are, not just your IP.
-
-**Core 1 - Hardware, 25 percent**
-- **TPM =** Chip on motherboard, hardware trust, BitLocker. **HSM =** Dedicated hardware for keys, CA private key lives here.
-
-**Core 1 - Virtualization and cloud computing, 11 percent**
-- **Cloud =** IaaS, PaaS, SaaS. Identity Synchronization copies users to cloud. Hybrid Identity is on-premises plus cloud.
-
-**Core 1 - Hardware and network troubleshooting, 28 percent**
-- **Troubleshooting =** Check physical, check DNS, check ports, check authentication, check permissions. If DNS fails, IAM fails.
-
-**Core 2 - Operating systems, 28 percent**
-- **Active Directory =** Domain Services, Domain Join, OU, Users and Groups, Group Policy, Kerberos, Folder Redirection.
-- **Windows Security =** Users and Groups, Password Policies, NTFS plus Share, most restrictive wins. Passwordless is FIDO, Hello, passkeys.
-- **Scripting =** PowerShell for Windows, Python for APIs, Shell for Linux, JavaScript basics.
-
-**Core 2 - Security, 28 percent**
-- **Logical Security =** Least Privilege, ACLs, Zero Trust, MFA, Authorization.
-- **Authentication Methods =** RADIUS is network access, TACACS+ is device admin, Kerberos is tickets.
-- **HSM and TPM =** Hardware trust, secure key storage.
-
-**Core 2 - Software troubleshooting, 23 percent**
-- **SSO fails =** Check DNS, check ports, check IdP, check certificate, check time sync.
-- **Access fails =** Check group, check OU, check NTFS plus Share, check Conditional Access.
-
-**Core 2 - Operational procedures, 21 percent**
-- **Ticketing =** Track, document, close with user approval.
-- **Documentation =** Onboarding, Offboarding, SOP, SLA, Incident Reports.
-- **Asset =** Who owns what, CMDB, lifecycle.
-- **Change =** Request, scope, risk, Change Control Board, rollback plan, user approval.
-- **Incident =** Detect, contain, eradicate, recover, lessons learned. Preserve evidence and chain of custody.
-
-**Remember:**
-
-**Identity = User + Device + Access + Audit**
-
 ## Appendix: Complete A+ V15 Map - All Domains and Subtopics from CompTIA
 
 This is the official V15 overview, in plain English, so you can see where every IAM topic sits and what else the exam covers around it.
@@ -1068,6 +1002,74 @@ This is the official V15 overview, in plain English, so you can see where every 
 
 **IAM connection:** Operational procedures are governance. Ticketing, documentation, asset management, change management, and incident response are all here. This is the part of IAM that auditors check first.
 
+---
+
+## What an IAM Analyst Actually Does With All This
+
+Theory is nice. Here is what a week in IAM looks like when you start from A+:
+
+**Monday:** Help desk tickets. Password resets, unlocks, access requests. You check Active Directory, check group membership, check lockout reason, and document.
+
+**Tuesday:** Joiner automation. 8 new hires from HR auto-provisioned with PowerShell, with correct OU, groups, and MFA enrollment. You verify each one.
+
+**Wednesday:** Troubleshoot SSO. A new app fails because DNS CNAME is wrong. You check DNS, fix the CNAME, test SSO, and document.
+
+**Thursday:** Device compliance. You check MDM for non-compliant devices, block them with Conditional Access, and help users enroll and encrypt.
+
+**Friday:** Offboarding. 2 leavers deprovisioned, sessions revoked, devices wiped, audit log exported. You update the Risk Register and close tickets.
+
+That is A+ in real life: Active Directory, DNS, ports, scripting, ticketing, asset management, change management, and incident response, every day, all feeding IAM.
+
+If you want to break into IAM, do not just memorize hardware. Learn to explain why each control exists and what happens if you skip it. That is what interviewers and auditors want to hear.
+
+Everything above explains the concepts. Everything below helps you pass the exam.
+
+## A+ V15 Exam Cheat Sheet: IAM by Exam Domain
+
+Use this to review before the exam. No domain numbers, just where it lives in V15:
+
+**Core 1 - Mobile devices, 13 percent**
+- **MDM =** BYOD is employee owned, COPE is company owned, personally enabled. Enrollment, compliance, app management.
+
+**Core 1 - Networking, 23 percent**
+- **DNS =** A is IPv4, CNAME is alias, MX is mail, TXT is verification. SPF is who can send, DKIM is did it change, DMARC is what to do if it fails.
+- **Ports =** DNS 53, Kerberos 88, LDAP 389, LDAPS 636, HTTPS 443, SMB 445, RDP 3389.
+- **Network =** Workgroup is peer-to-peer, Domain is centralized. Identity-Centric Networking uses who you are, not just your IP.
+
+**Core 1 - Hardware, 25 percent**
+- **TPM =** Chip on motherboard, hardware trust, BitLocker. **HSM =** Dedicated hardware for keys, CA private key lives here.
+
+**Core 1 - Virtualization and cloud computing, 11 percent**
+- **Cloud =** IaaS, PaaS, SaaS. Identity Synchronization copies users to cloud. Hybrid Identity is on-premises plus cloud.
+
+**Core 1 - Hardware and network troubleshooting, 28 percent**
+- **Troubleshooting =** Check physical, check DNS, check ports, check authentication, check permissions. If DNS fails, IAM fails.
+
+**Core 2 - Operating systems, 28 percent**
+- **Active Directory =** Domain Services, Domain Join, OU, Users and Groups, Group Policy, Kerberos, Folder Redirection.
+- **Windows Security =** Users and Groups, Password Policies, NTFS plus Share, most restrictive wins. Passwordless is FIDO, Hello, passkeys.
+- **Scripting =** PowerShell for Windows, Python for APIs, Shell for Linux, JavaScript basics.
+
+**Core 2 - Security, 28 percent**
+- **Logical Security =** Least Privilege, ACLs, Zero Trust, MFA, Authorization.
+- **Authentication Methods =** RADIUS is network access, TACACS+ is device admin, Kerberos is tickets.
+- **HSM and TPM =** Hardware trust, secure key storage.
+
+**Core 2 - Software troubleshooting, 23 percent**
+- **SSO fails =** Check DNS, check ports, check IdP, check certificate, check time sync.
+- **Access fails =** Check group, check OU, check NTFS plus Share, check Conditional Access.
+
+**Core 2 - Operational procedures, 21 percent**
+- **Ticketing =** Track, document, close with user approval.
+- **Documentation =** Onboarding, Offboarding, SOP, SLA, Incident Reports.
+- **Asset =** Who owns what, CMDB, lifecycle.
+- **Change =** Request, scope, risk, Change Control Board, rollback plan, user approval.
+- **Incident =** Detect, contain, eradicate, recover, lessons learned. Preserve evidence and chain of custody.
+
+**Remember:**
+
+**Identity = User + Device + Access + Audit**
+
 ## What Is Next?
 
 ### Next in This Series - A+ Core 1 & 2 Through the Eyes of an IAM Analyst
@@ -1139,3 +1141,5 @@ Network+ teaches you what identity depends on.
 Learn all three and you stop seeing IAM as accounts and passwords.
 
 You start seeing it as an ecosystem of trust.
+
+---
