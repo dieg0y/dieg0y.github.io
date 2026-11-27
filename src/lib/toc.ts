@@ -75,3 +75,34 @@ export function extractToc(markdown: string): TocItem[] {
 
   return items;
 }
+
+export interface TocGroup {
+  /** Owning h2 heading; null when h3s appear before the first h2 */
+  id: string | null;
+  /** Plain display text of the owning h2 (null for parentless groups) */
+  text: string | null;
+  /** h3 children that follow the owning h2, in document order */
+  children: TocItem[];
+}
+
+/**
+ * Group a flat TOC into h2 sections, each owning the h3s that follow it,
+ * so the "On this page" rail can render them folded and unfold one group
+ * at a time instead of one giant flat list. Leading h3s with no preceding
+ * h2 become a parentless group (id: null) that stays visible — there is
+ * nothing to fold them into.
+ */
+export function groupToc(items: TocItem[]): TocGroup[] {
+  const groups: TocGroup[] = [];
+  for (const item of items) {
+    const last = groups.length > 0 ? groups[groups.length - 1] : null;
+    if (item.level === 2) {
+      groups.push({ id: item.id, text: item.text, children: [] });
+    } else if (last) {
+      last.children.push(item);
+    } else {
+      groups.push({ id: null, text: null, children: [item] });
+    }
+  }
+  return groups;
+}
