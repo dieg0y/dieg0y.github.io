@@ -108,6 +108,8 @@ Texto…
    El artículo ya tiene su título arriba (el del frontmatter), así que el cuerpo
    arranca en `##` y `###`. Además, los `##` y `###` **generan solos el índice
    "On this page"** que aparece al lado del artículo — cero trabajo extra.
+   Ese índice es **plegable**: cada `##` muestra sus `###` plegados como
+   subíndices, y se despliegan solos cuando llegás a esa sección (o con un clic).
 2. Los links externos abren en pestaña nueva automáticamente (el que lee tu post no pierde tu portafolio).
 3. Podés usar tablas, citas (`>`), listas numeradas y separadores (`---`) — es Markdown estándar (GFM).
 
@@ -137,10 +139,10 @@ coverAlt: "Lo que se ve en la imagen"
 ```
 
 > Si no querés portada, no pongas `cover` — la web arma una portada tipográfica
-> elegante con el título. Pero con foto queda mejor 😉
+elegante con el título. Pero con foto queda mejor 😉
 
 > La portada también puede ser una **URL externa** (`https://…`) si la imagen
-> vive en internet.
+vive en internet.
 
 ### 5.2 Imágenes DENTRO del artículo
 
@@ -276,7 +278,7 @@ La web tiene un **visor de PDF integrado**: la gente hace clic en "View CV" o "V
 | Otros certificados futuros | `public/certs/<nombre>-en-minusculas.pdf` | minúsculas y guiones |
 
 - Solo **arrastrás el PDF** a esa carpeta, hacés commit + push, y ya queda visible en el visor.
-- El botón "View certificate" de Cambridge primero intenta el PDF; si todavía no existe, muestra el reporte detallado (el modal con las barras de puntaje). O sea: mientras subís el PDF no pasa nada raro, y apenas lo subás, se ve ahí mismo.
+- El botón "View certificate" de Cambridge primero intenta el PDF; si todavía no existe, muestra el reporte detallado (el modal con las barras de puntaje). O sea: mientras subís el PDF no pasa nada raro, y apenas lo subís, se ve ahí mismo.
 - El CV ya está funcionando con el visor (botones "View CV" en la portada, el encabezado y la página About).
 
 ## 9. Checklist final

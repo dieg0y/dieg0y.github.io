@@ -19,7 +19,7 @@ import {
 import { SectionHeading } from "./section-heading";
 import { AI_DISCLAIMER } from "@/data/portfolio";
 import type { Article } from "@/lib/blog";
-import { extractToc, headingId, type TocItem } from "@/lib/toc";
+import { extractToc, groupToc, headingId, type TocItem } from "@/lib/toc";
 import { cn } from "@/lib/utils";
 
 /** Recursively flatten React children into plain text (for heading ids). */
@@ -111,7 +111,46 @@ const markdownComponents: Components = {
   },
 };
 
-/** Shared "On this page" list — vertical rail, indentation encodes hierarchy. */
+/** One leaf entry of the "On this page" rail — an h3 subsection link. */
+function TocEntry({
+  item,
+  active,
+  onNavigate,
+}: {
+  item: TocItem;
+  active: boolean;
+  onNavigate: (id: string) => void;
+}) {
+  return (
+    <a
+      href={`#${item.id}`}
+      onClick={(e) => {
+        e.preventDefault();
+        onNavigate(item.id);
+      }}
+      aria-current={active ? "true" : undefined}
+      className={cn(
+        "-ml-px block border-l-2 py-1.5 pr-2 pl-8 text-[13px] leading-snug transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+        active
+          ? "border-brand font-medium text-ink"
+          : "border-transparent text-ink-light hover:border-ink/40 hover:text-ink"
+      )}
+    >
+      {item.text}
+    </a>
+  );
+}
+
+/**
+ * Shared "On this page" list — vertical rail, indentation encodes hierarchy.
+ *
+ * Every h2 entry owns a collapsible group of its h3 subsections: children
+ * stay folded until the group is unfolded — by clicking its chevron, by
+ * clicking the h2 entry itself, or automatically when the reading line
+ * (scrollspy) reaches that section of the article. Chevron toggles are
+ * sticky; the auto-follow only folds the group the reader just left, so
+ * the rail never grows into one giant flat list again.
+ */
 function TocList({
   items,
   activeId,
@@ -121,30 +160,170 @@ function TocList({
   activeId: string | null;
   onNavigate: (id: string) => void;
 }) {
+  const { groups, groupOf } = React.useMemo(() => {
+    const groups = groupToc(items);
+    const groupOf = new Map<string, string>();
+    for (const group of groups) {
+      if (!group.id) continue;
+      groupOf.set(group.id, group.id);
+      for (const child of group.children) groupOf.set(child.id, group.id);
+    }
+    return { groups, groupOf };
+  }, [items]);
+
+  // Which groups are currently unfolded.
+  const [openGroups, setOpenGroups] = React.useState<Set<string>>(
+    () => new Set()
+  );
+  // Groups the reader unfolded/folded by hand: those toggles outlive the
+  // scrollspy auto-follow, so a group the reader folded stays folded.
+  const manualOpenRef = React.useRef<Set<string>>(new Set());
+  const manualClosedRef = React.useRef<Set<string>>(new Set());
+  // The group currently unfolded *by the scrollspy* (as opposed to by hand).
+  const autoGroupRef = React.useRef<string | null>(null);
+
+  // Auto-follow: unfold the group the reading line is inside of, and fold
+  // the one it just left — unless the reader toggled that group by hand.
+  React.useEffect(() => {
+    const g = activeId ? (groupOf.get(activeId) ?? null) : null;
+    if (g === autoGroupRef.current) return;
+    const prevAuto = autoGroupRef.current;
+    autoGroupRef.current = g;
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (prevAuto && !manualOpenRef.current.has(prevAuto)) next.delete(prevAuto);
+      if (g && !manualClosedRef.current.has(g)) next.add(g);
+      return next;
+    });
+  }, [activeId, groupOf]);
+
+  /** Sticky manual toggle (the chevron button). */
+  const toggleGroup = (id: string) => {
+    const opening = !openGroups.has(id);
+    const open = new Set(manualOpenRef.current);
+    const closed = new Set(manualClosedRef.current);
+    if (opening) {
+      open.add(id);
+      closed.delete(id);
+    } else {
+      closed.add(id);
+      open.delete(id);
+    }
+    manualOpenRef.current = open;
+    manualClosedRef.current = closed;
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (opening) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  };
+
+  /** Clicking an h2 entry: unfold its children, then jump to the heading.
+   * Not marked manual — when the reader moves on to another section, the
+   * auto-follow folds it again, exactly like arriving by scrolling. */
+  const goToGroup = (id: string) => {
+    if (manualClosedRef.current.has(id)) {
+      const closed = new Set(manualClosedRef.current);
+      closed.delete(id);
+      manualClosedRef.current = closed;
+    }
+    setOpenGroups((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+    onNavigate(id);
+  };
+
   return (
     <ul className="space-y-0.5 border-l border-ink/15">
-      {items.map((item) => {
-        const active = activeId === item.id;
+      {groups.map((group, groupIndex) => {
+        // h3s before the first h2 have no section to fold into: they stay
+        // visible as plain entries.
+        if (!group.id) {
+          return (
+            <React.Fragment key={`toc-lead-${groupIndex}`}>
+              {group.children.map((child) => (
+                <li key={child.id}>
+                  <TocEntry
+                    item={child}
+                    active={activeId === child.id}
+                    onNavigate={onNavigate}
+                  />
+                </li>
+              ))}
+            </React.Fragment>
+          );
+        }
+
+        const groupId = group.id;
+        const hasChildren = group.children.length > 0;
+        const open = openGroups.has(groupId);
+        const active = activeId === groupId;
+
         return (
-          <li key={item.id}>
-            <a
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(item.id);
-              }}
-              aria-current={active ? "true" : undefined}
-              className={cn(
-                "-ml-px block border-l-2 py-1.5 pr-2 text-[13px] leading-snug transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-                item.level === 3 ? "pl-8" : "pl-4",
-                active
-                  ? "border-brand font-medium text-ink"
-                  : "border-transparent text-ink-light hover:border-ink/40 hover:text-ink"
-              )}
-            >
-              {item.text}
-            </a>
-          </li>
+          <React.Fragment key={group.id}>
+            <li className="flex items-center">
+              <a
+                href={`#${group.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  goToGroup(groupId);
+                }}
+                aria-current={active ? "true" : undefined}
+                className={cn(
+                  "-ml-px block min-w-0 flex-1 border-l-2 py-1.5 pl-4 pr-1 text-[13px] font-medium leading-snug transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                  active
+                    ? "border-brand text-ink"
+                    : "border-transparent text-ink-light hover:border-ink/40 hover:text-ink"
+                )}
+              >
+                {group.text}
+              </a>
+              {hasChildren ? (
+                <button
+                  type="button"
+                  onClick={() => toggleGroup(groupId)}
+                  aria-expanded={open}
+                  aria-label={`${open ? "Fold" : "Unfold"} ${group.text ?? ""}`}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-ink-light transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 transition-transform duration-300",
+                      open && "rotate-180"
+                    )}
+                    aria-hidden="true"
+                  />
+                </button>
+              ) : null}
+            </li>
+            {hasChildren ? (
+              /* Pure-CSS fold: animating the grid row track (0fr -> 1fr)
+               * instead of a framer-motion height keyframe. Framer's height
+               * measurement issues its own window.scrollTo mid-flight, which
+               * cancels the smooth scroll a label click just started — and
+               * could fight the reader's own scrolling whenever the
+               * scrollspy auto-unfolds a group. CSS never touches scroll. */
+              <li
+                className={cn(
+                  "grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                )}
+              >
+                <div className="overflow-hidden" inert={!open}>
+                  <ul className="-ml-px space-y-0.5 border-l border-ink/15">
+                    {group.children.map((child) => (
+                      <li key={child.id}>
+                        <TocEntry
+                          item={child}
+                          active={activeId === child.id}
+                          onNavigate={onNavigate}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : null}
+          </React.Fragment>
         );
       })}
     </ul>
